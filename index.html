@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Real Perfumes — The Perfume Bar | Dubai</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Playfair Display & Cairo (for Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#D4AF37',
+              dark: '#C5A028',
+              light: '#F3E5AB',
+              muted: 'rgba(212, 175, 55, 0.14)'
+            },
+            charcoal: {
+              DEFAULT: '#0E0E11',
+              card: '#16161B',
+              elevated: '#1E1E25',
+              border: '#2A2A33'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'Cairo', 'serif'],
+            arabic: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base smooth transitions and scrollbar hiding for category pills */
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #C5A028 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+    }
+    .gold-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-charcoal dark:text-white transition-colors duration-200 min-h-screen pb-24">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-charcoal/90 backdrop-blur-md border-b border-gray-200 dark:border-charcoal-border">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo Mark -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-start focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-charcoal dark:bg-charcoal-elevated border border-gold/50 flex items-center justify-center shadow-sm shrink-0">
+          <!-- Luxury 'R' Gold Emblem SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="13" y="4" width="10" height="4" rx="1.5" fill="#D4AF37"/>
+            <rect x="16" y="8" width="4" height="3" fill="#C5A028"/>
+            <path d="M10 13H21.5C24.5376 13 27 15.4624 27 18.5C27 21.1419 25.1376 23.3497 22.65 23.88L27.5 31H22.8L18.4 24.2H14.2V31H10V13ZM14.2 16.6V20.6H21C22.1046 20.6 23 19.7046 23 18.6C23 17.4954 22.1046 16.6 21 16.6H14.2Z" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif font-bold tracking-wider text-sm sm:text-base leading-tight text-gray-900 dark:text-white">
+            REAL <span class="text-gold">PERFUMES</span>
+          </div>
+          <div class="text-[10px] tracking-widest uppercase text-gray-500 dark:text-gray-400" data-i18n="subtitle_bar">The Perfume Bar • Dubai</div>
+        </div>
+      </button>
+
+      <!-- Header Controls: Language, Theme, Wishlist -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Toggle -->
+        <button id="headerLangBtn" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-gray-200 dark:border-charcoal-border bg-gray-100 dark:bg-charcoal-card hover:border-gold transition-colors">
+          عربي
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-xl border border-gray-200 dark:border-charcoal-border bg-gray-100 dark:bg-charcoal-card hover:border-gold transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Wishlist Quick Button -->
+        <button onclick="openWishlistFromHeader()" aria-label="Wishlist" class="relative p-2 rounded-xl border border-gray-200 dark:border-charcoal-border bg-gray-100 dark:bg-charcoal-card hover:border-gold transition-colors">
+          <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span id="headerWishlistBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-charcoal text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-4 pt-4">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section space-y-5">
+      <!-- Compact Luxury Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-charcoal text-white border border-gold/40 p-5 sm:p-7 shadow-lg">
+        <!-- Subtle decorative gold glow -->
+        <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-gold/10 blur-2xl"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-2.5 max-w-xl">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span data-i18n="hero_badge">Near Gold Souk, Deira, Dubai</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-tight gold-gradient-text" data-i18n="hero_title">
+              We Dare You To Tell The Difference..!
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="hero_subtitle">
+              100% Money Back Guarantee • 60 ML (AED 59) &amp; 110 ML (AED 99)
+            </p>
+          </div>
+          <!-- Luxury Mini Emblem Graphic -->
+          <div class="hidden sm:flex items-center justify-center w-24 h-24 rounded-2xl bg-charcoal-elevated border border-gold/30 shrink-0">
+            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+              <rect x="24" y="6" width="16" height="8" rx="2" fill="#D4AF37"/>
+              <rect x="28" y="14" width="8" height="5" fill="#C5A028"/>
+              <rect x="16" y="19" width="32" height="39" rx="6" fill="url(#heroBottleGrad)" stroke="#D4AF37" stroke-width="1.5"/>
+              <rect x="21" y="29" width="22" height="16" rx="2" fill="#0E0E11" stroke="#D4AF37" stroke-width="0.8"/>
+              <text x="32" y="39" text-anchor="middle" fill="#D4AF37" font-size="8" font-weight="bold" font-family="serif">REAL</text>
+              <defs>
+                <linearGradient id="heroBottleGrad" x1="16" y1="19" x2="48" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#D4AF37" stop-opacity="0.35"/>
+                  <stop offset="1" stop-color="#1E1E25" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-gray-400 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          oninput="renderProducts()"
+          data-i18n-placeholder="search_placeholder"
+          placeholder="Search inspired perfumes (e.g. Sauvage, Oud, Chanel)..."
+          class="w-full ps-11 pe-4 py-3 rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none text-sm transition-colors shadow-sm"
+        />
+      </div>
+
+      <!-- Horizontal Scrollable Icon Category Filter Bar -->
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Product Count Header -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300" data-i18n="collection_heading">Signature Collection</h2>
+        <span id="productCountLabel" class="text-xs text-gold font-semibold">23 Fragrances</span>
+      </div>
+
+      <!-- Product Grid (2 cols mobile, 3-4 cols desktop) -->
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CART ==================== -->
+    <section id="tab-cart" class="tab-section hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-xl font-bold" data-i18n="cart_title">Your Shopping Bag</h2>
+        <button onclick="clearCart()" id="clearCartBtn" class="text-xs text-red-500 hover:underline font-medium hidden" data-i18n="clear_cart">Clear Bag</button>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <!-- Checkout Summary & Form -->
+      <div id="checkoutCard" class="hidden rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-5 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-charcoal-border">
+          <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="total_label">Total Amount</span>
+          <span id="cartTotalDisplay" class="text-xl font-bold text-gold">0 AED</span>
+        </div>
+
+        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200" data-i18n="delivery_details">Delivery Details (UAE)</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1" data-i18n="label_name">Full Name</label>
+            <input id="custName" type="text" data-i18n-placeholder="ph_name" placeholder="e.g. Ahmed Al Mansoori" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1" data-i18n="label_area">Delivery Area in UAE</label>
+            <select id="custArea" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none text-sm">
+              <option value="Deira, Dubai">Deira, Dubai</option>
+              <option value="Dubai Marina">Dubai Marina</option>
+              <option value="Business Bay / Downtown Dubai">Business Bay / Downtown Dubai</option>
+              <option value="Jumeirah / Al Barsha">Jumeirah / Al Barsha</option>
+              <option value="Sharjah">Sharjah</option>
+              <option value="Abu Dhabi">Abu Dhabi</option>
+              <option value="Ajman / Other Emirates">Ajman / Other Emirates</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1" data-i18n="label_phone">Phone / WhatsApp Number</label>
+            <input id="custPhone" type="tel" data-i18n-placeholder="ph_phone" placeholder="+971 5X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-xl gold-btn text-charcoal font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-transform">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.012L2 22l5.107-1.339a9.96 9.96 0 004.924 1.298h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.826 14.244c-.246.693-1.432 1.326-1.976 1.408-.506.076-1.158.108-1.871-.118-.434-.138-.99-.322-1.703-.63-2.997-1.294-4.954-4.316-5.104-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.472.772-2.196 1.046-2.495.274-.3.598-.374.798-.374.2 0 .399.002.573.01.184.009.43-.07.673.515.249.6.847 2.072.922 2.222.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.15.149-.306.311-.131.611.174.3.775 1.279 1.664 2.072 1.143 1.019 2.106 1.335 2.405 1.485.3.15.474.125.649-.075.174-.2.748-.873.948-1.173.2-.3.399-.249.673-.15.274.1 1.746.823 2.045.973.3.15.499.224.573.349.075.125.075.723-.171 1.416z"/>
+          </svg>
+          <span data-i18n="order_whatsapp_btn">Order via WhatsApp</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ORDERS ==================== -->
+    <section id="tab-orders" class="tab-section hidden space-y-4">
+      <h2 class="font-serif text-xl font-bold" data-i18n="orders_title">Your Orders</h2>
+      <div id="ordersListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: AFFILIATE ==================== -->
+    <section id="tab-affiliate" class="tab-section hidden space-y-5">
+      <div class="rounded-2xl bg-charcoal text-white border border-gold/40 p-5 sm:p-6 space-y-2 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gold/20 blur-2xl"></div>
+        <span class="inline-block px-2.5 py-1 rounded-full bg-gold/20 text-gold text-[11px] font-bold uppercase tracking-wider" data-i18n="aff_badge">Partner Program</span>
+        <h2 class="font-serif text-2xl font-bold gold-gradient-text" data-i18n="aff_title">Share &amp; Earn 15% Commission</h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="aff_desc">
+          Share your unique Real Perfumes link with friends, family, or followers in the UAE. Earn 15% cash commission in AED on every 60 ML or 110 ML bottle ordered through your link.
+        </p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-3.5 text-center">
+          <div id="affClicks" class="text-xl font-bold text-gold">14</div>
+          <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5" data-i18n="aff_clicks">Link Clicks</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-3.5 text-center">
+          <div id="affReferrals" class="text-xl font-bold text-gold">3</div>
+          <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5" data-i18n="aff_referrals">Referrals</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-3.5 text-center">
+          <div id="affEarnings" class="text-xl font-bold text-gold">44.5 AED</div>
+          <div class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5" data-i18n="aff_earnings">Earnings</div>
+        </div>
+      </div>
+
+      <!-- Referral Link Generator -->
+      <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-5 space-y-4">
+        <h3 class="text-sm font-bold" data-i18n="aff_gen_title">Your Referral Link</h3>
+        <div class="flex gap-2">
+          <input id="affCodeInput" type="text" placeholder="YOURNAME" value="REAL15" class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none text-sm uppercase font-semibold" />
+          <button onclick="generateAffiliateLink()" class="px-4 py-2.5 rounded-xl gold-btn text-charcoal font-bold text-xs shrink-0" data-i18n="aff_generate">Generate</button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-gray-100 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs font-mono break-all text-gray-700 dark:text-gold-light" id="affLinkOutput">
+          https://realperfumes.ae/?ref=REAL15
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="copyAffiliateLink()" class="py-2.5 px-3 rounded-xl border border-gold text-gold font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-gold/10 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span data-i18n="copy_link">Copy Link</span>
+          </button>
+          <button onclick="shareAffiliateWhatsApp()" class="py-2.5 px-3 rounded-xl gold-btn text-charcoal font-bold text-xs flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+            </svg>
+            <span data-i18n="share_wa">Share on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PROFILE ==================== -->
+    <section id="tab-profile" class="tab-section hidden space-y-5">
+      <h2 class="font-serif text-xl font-bold" data-i18n="profile_title">Profile &amp; Settings</h2>
+
+      <!-- Quick Settings -->
+      <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border divide-y divide-gray-200 dark:divide-charcoal-border">
+        <div class="p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="text-sm font-semibold" data-i18n="pref_theme">Appearance</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400" data-i18n="pref_theme_sub">Dark / Light Mode</div>
+            </div>
+          </div>
+          <button onclick="toggleTheme()" class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs font-bold hover:border-gold" data-i18n="switch_btn">Switch</button>
+        </div>
+
+        <div class="p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="text-sm font-semibold" data-i18n="pref_lang">Language</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400">English / العربية</div>
+            </div>
+          </div>
+          <button id="profileLangBtn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs font-bold hover:border-gold">العربية</button>
+        </div>
+      </div>
+
+      <!-- Saved / Wishlist Section -->
+      <div id="wishlistSection" class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span data-i18n="wishlist_title">Liked Fragrances</span>
+          </h3>
+          <span id="profileWishlistCount" class="text-xs text-gold font-semibold">0</span>
+        </div>
+        <div id="wishlistContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Store Info Card -->
+      <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-4 space-y-2">
+        <h3 class="text-sm font-bold text-gold" data-i18n="store_info_title">Store Location &amp; Contact</h3>
+        <p class="text-sm font-semibold">Real Perfumes — The Perfume Bar</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="store_address">Near Gold Souk Gate 2, Deira, Dubai, UAE</p>
+        <p class="text-xs font-mono text-gray-700 dark:text-gray-300" id="storePhoneDisplay">+971 52 669 9891</p>
+      </div>
+
+      <!-- Owner Access Button -->
+      <div class="rounded-2xl bg-charcoal text-white border border-gold/40 p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-bold text-gold" data-i18n="owner_access_title">Owner Access</div>
+          <div class="text-[11px] text-gray-400" data-i18n="owner_pin_hint">Manage orders, WhatsApp &amp; catalog (Demo PIN: 1234)</div>
+        </div>
+        <button onclick="openOwnerPinModal()" class="px-4 py-2 rounded-xl gold-btn text-charcoal font-bold text-xs shrink-0" data-i18n="owner_open_btn">Open Panel</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FIXED 5-TAB BOTTOM NAVIGATION ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-charcoal/95 backdrop-blur-md border-t border-gray-200 dark:border-charcoal-border">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-1 text-gold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[10px] font-semibold" data-i18n="nav_home">Home</span>
+      </button>
+      <button onclick="switchTab('cart')" data-tab="cart" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span id="navCartBadge" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-gold text-charcoal text-[10px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px] font-semibold" data-i18n="nav_cart">Cart</span>
+      </button>
+      <button onclick="switchTab('orders')" data-tab="orders" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        <span class="text-[10px] font-semibold" data-i18n="nav_orders">Orders</span>
+      </button>
+      <button onclick="switchTab('affiliate')" data-tab="affiliate" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="text-[10px] font-semibold" data-i18n="nav_affiliate">Affiliate</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span class="text-[10px] font-semibold" data-i18n="nav_profile">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== OWNER PIN MODAL ==================== -->
+  <div id="ownerPinModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-white dark:bg-charcoal-card border border-gold/40 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg text-gold" data-i18n="owner_pin_title">Owner Verification</h3>
+        <button onclick="closeModal('ownerPinModal')" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="owner_pin_desc">Enter Owner PIN to access dashboard (Demo PIN: 1234)</p>
+      <input id="ownerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border focus:border-gold focus:outline-none" />
+      <button onclick="verifyOwnerPin()" class="w-full py-2.5 rounded-xl gold-btn text-charcoal font-bold text-sm" data-i18n="unlock_btn">Unlock Dashboard</button>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER ADMIN MODAL ==================== -->
+  <div id="ownerAdminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-charcoal-card border border-gold/40 p-5 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-200 dark:border-charcoal-border pb-3">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-gold" data-i18n="admin_title">Owner Admin Dashboard</h3>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400">Real Perfumes — Live Store Manager</p>
+        </div>
+        <button onclick="closeModal('ownerAdminModal')" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-charcoal-elevated flex items-center justify-center text-lg">&times;</button>
+      </div>
+
+      <!-- 1. WhatsApp Number Config -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400" data-i18n="admin_wa_label">Store WhatsApp Number (with country code)</label>
+        <div class="flex gap-2">
+          <input id="adminWaInput" type="text" class="flex-1 px-3 py-2 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-sm font-mono focus:border-gold focus:outline-none" />
+          <button onclick="saveOwnerWhatsApp()" class="px-4 py-2 rounded-xl gold-btn text-charcoal font-bold text-xs" data-i18n="save_btn">Save</button>
+        </div>
+      </div>
+
+      <!-- 2. Add New Perfume -->
+      <div class="space-y-2.5 pt-2 border-t border-gray-200 dark:border-charcoal-border">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400" data-i18n="admin_add_title">Add New Perfume Live</h4>
+        <input id="newProdName" type="text" placeholder="Perfume Name (e.g. Inspired by Baccarat Rouge)" class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-sm focus:border-gold focus:outline-none" />
+        <div class="grid grid-cols-3 gap-2">
+          <select id="newProdCat" class="px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs focus:border-gold focus:outline-none">
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Oud & Unisex">Oud &amp; Unisex</option>
+            <option value="Niche">Niche</option>
+          </select>
+          <input id="newProdPrice60" type="number" value="59" placeholder="60ML AED" class="px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs focus:border-gold focus:outline-none" />
+          <input id="newProdPrice110" type="number" value="99" placeholder="110ML AED" class="px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border text-xs focus:border-gold focus:outline-none" />
+        </div>
+        <button onclick="addNewPerfume()" class="w-full py-2.5 rounded-xl gold-btn text-charcoal font-bold text-xs" data-i18n="admin_add_btn">+ Add Perfume to Store</button>
+      </div>
+
+      <!-- 3. Incoming Orders Management -->
+      <div class="space-y-2.5 pt-2 border-t border-gray-200 dark:border-charcoal-border">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400" data-i18n="admin_orders_title">Incoming Orders</h4>
+        <div id="adminOrdersContainer" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-300">
+    <div id="toastMsg" class="px-4 py-2.5 rounded-xl bg-charcoal dark:bg-gold text-gold dark:text-charcoal text-xs font-bold shadow-xl border border-gold/40 whitespace-nowrap">
+      Added to Bag
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------- 1. INITIAL DATA (23 AUTHENTIC REAL PERFUMES) ----------
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Inspired by Chance Chanel", cat: "Women", p60: 59, p110: 99, tint: ["#F6C1D1", "#D4AF37"] },
+      { id: 2, name: "Inspired by Boadecia", cat: "Niche", p60: 59, p110: 99, tint: ["#D4AF37", "#5C4312"] },
+      { id: 3, name: "Inspired by Thameen", cat: "Niche", p60: 59, p110: 99, tint: ["#2D5DA1", "#0F2447"] },
+      { id: 4, name: "Inspired by Frederic Malle", cat: "Niche", p60: 59, p110: 99, tint: ["#9E2A2B", "#3B0D11"] },
+      { id: 5, name: "Inspired by Tom Ford Oud Wood", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#5A3E2B", "#1F140E"] },
+      { id: 6, name: "Inspired by Oud Ispahan", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#B56576", "#3D1E26"] },
+      { id: 7, name: "Inspired by Sauvage Dior", cat: "Men", p60: 59, p110: 99, tint: ["#1D3557", "#0B132B"] },
+      { id: 8, name: "Inspired by Good Girl", cat: "Women", p60: 59, p110: 99, tint: ["#2B2D42", "#8D99AE"] },
+      { id: 9, name: "Inspired by Mon Guerlain", cat: "Women", p60: 59, p110: 99, tint: ["#E6B89C", "#9C6644"] },
+      { id: 10, name: "Inspired by Clive Christian", cat: "Niche", p60: 59, p110: 99, tint: ["#C5A028", "#2B2105"] },
+      { id: 11, name: "Inspired by Gucci Flora", cat: "Women", p60: 59, p110: 99, tint: ["#F4A261", "#E76F51"] },
+      { id: 12, name: "Inspired by Musk Oud", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#7F5539", "#281911"] },
+      { id: 13, name: "Inspired by J'adore Dior", cat: "Women", p60: 59, p110: 99, tint: ["#F3E5AB", "#C5A028"] },
+      { id: 14, name: "Inspired by Sospiro Erba Pura", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#6A4C93", "#2E1C47"] },
+      { id: 15, name: "Inspired by Gucci Guilty", cat: "Men", p60: 59, p110: 99, tint: ["#6C757D", "#212529"] },
+      { id: 16, name: "Inspired by YSL Y", cat: "Men", p60: 59, p110: 99, tint: ["#457B9D", "#1D3557"] },
+      { id: 17, name: "Inspired by Mon Paris", cat: "Women", p60: 59, p110: 99, tint: ["#E5989B", "#B5838D"] },
+      { id: 18, name: "Inspired by Ombre Nomade", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#3D2B1F", "#120C08"] },
+      { id: 19, name: "Inspired by Amouage", cat: "Niche", p60: 59, p110: 99, tint: ["#B08968", "#4A3423"] },
+      { id: 20, name: "Inspired by Tom Ford Ombre Leather", cat: "Men", p60: 59, p110: 99, tint: ["#343A40", "#0E0E11"] },
+      { id: 21, name: "Inspired by Bleu de Chanel", cat: "Men", p60: 59, p110: 99, tint: ["#1B263B", "#0D1B2A"] },
+      { id: 22, name: "Inspired by Penhaligon's", cat: "Niche", p60: 59, p110: 99, tint: ["#2A9D8F", "#164E47"] },
+      { id: 23, name: "Inspired by Silver Mountain Water", cat: "Oud & Unisex", p60: 59, p110: 99, tint: ["#CED4DA", "#6C757D"] }
+    ];
+
+    // ---------- 2. TRANSLATIONS (EN & AR) ----------
+    const I18N = {
+      en: {
+        subtitle_bar: "The Perfume Bar • Dubai",
+        hero_badge: "Near Gold Souk, Deira, Dubai",
+        hero_title: "We Dare You To Tell The Difference..!",
+        hero_subtitle: "100% Money Back Guarantee • 60 ML (AED 59) & 110 ML (AED 99)",
+        search_placeholder: "Search inspired perfumes (e.g. Sauvage, Oud, Chanel)...",
+        collection_heading: "Signature Collection",
+        cat_All: "All",
+        cat_Men: "Men",
+        cat_Women: "Women",
+        cat_Oud: "Oud & Unisex",
+        cat_Niche: "Niche",
+        add_to_cart: "Add to Cart",
+        cart_title: "Your Shopping Bag",
+        clear_cart: "Clear Bag",
+        empty_cart: "Your bag is empty. Explore our 23 luxury inspired scents!",
+        total_label: "Total Amount",
+        delivery_details: "Delivery Details (UAE)",
+        label_name: "Full Name",
+        ph_name: "e.g. Ahmed Al Mansoori",
+        label_area: "Delivery Area in UAE",
+        label_phone: "Phone / WhatsApp Number",
+        ph_phone: "+971 5X XXX XXXX",
+        order_whatsapp_btn: "Order via WhatsApp",
+        orders_title: "Your Orders",
+        empty_orders: "No orders placed yet.",
+        aff_badge: "Partner Program",
+        aff_title: "Share & Earn 15% Commission",
+        aff_desc: "Share your unique Real Perfumes link with friends, family, or followers in the UAE. Earn 15% cash commission in AED on every 60 ML or 110 ML bottle ordered through your link.",
+        aff_clicks: "Link Clicks",
+        aff_referrals: "Referrals",
+        aff_earnings: "Earnings",
+        aff_gen_title: "Your Referral Link",
+        aff_generate: "Generate",
+        copy_link: "Copy Link",
+        share_wa: "Share on WhatsApp",
+        profile_title: "Profile & Settings",
+        pref_theme: "Appearance",
+        pref_theme_sub: "Dark / Light Mode",
+        pref_lang: "Language",
+        switch_btn: "Switch",
+        wishlist_title: "Liked Fragrances",
+        empty_wishlist: "Tap the heart icon on any perfume to save it here.",
+        store_info_title: "Store Location & Contact",
+        store_address: "Near Gold Souk Gate 2, Deira, Dubai, UAE",
+        owner_access_title: "Owner Access",
+        owner_pin_hint: "Manage orders, WhatsApp & catalog (Demo PIN: 1234)",
+        owner_open_btn: "Open Panel",
+        owner_pin_title: "Owner Verification",
+        owner_pin_desc: "Enter Owner PIN to access dashboard (Demo PIN: 1234)",
+        unlock_btn: "Unlock Dashboard",
+        admin_title: "Owner Admin Dashboard",
+        admin_wa_label: "Store WhatsApp Number (with country code)",
+        save_btn: "Save",
+        admin_add_title: "Add New Perfume Live",
+        admin_add_btn: "+ Add Perfume to Store",
+        admin_orders_title: "Incoming Orders",
+        nav_home: "Home",
+        nav_cart: "Cart",
+        nav_orders: "Orders",
+        nav_affiliate: "Affiliate",
+        nav_profile: "Profile",
+        fragrances_unit: "Fragrances"
+      },
+      ar: {
+        subtitle_bar: "ذا بيرفيوم بار • دبي",
+        hero_badge: "بالقرب من سوق الذهب، ديرة، دبي",
+        hero_title: "نتحداك أن تلاحظ الفرق..!",
+        hero_subtitle: "ضمان استرداد الأموال 100% • 60 مل (59 درهم) و 110 مل (99 درهم)",
+        search_placeholder: "ابحث عن العطور المستوحاة (سوفاج، عود، شانيل)...",
+        collection_heading: "المجموعة الفاخرة",
+        cat_All: "الكل",
+        cat_Men: "رجالي",
+        cat_Women: "نسائي",
+        cat_Oud: "عود ويونيسكس",
+        cat_Niche: "نيش فاخر",
+        add_to_cart: "أضف للسلة",
+        cart_title: "سلة التسوق",
+        clear_cart: "إفراغ السلة",
+        empty_cart: "سلتك فارغة حالياً. استكشف 23 عطراً فاخراً!",
+        total_label: "المجموع الكلي",
+        delivery_details: "تفاصيل التوصيل (الإمارات)",
+        label_name: "الاسم الكامل",
+        ph_name: "مثال: أحمد المنصوري",
+        label_area: "منطقة التوصيل في الإمارات",
+        label_phone: "رقم الهاتف / واتساب",
+        ph_phone: "+971 5X XXX XXXX",
+        order_whatsapp_btn: "اطلب عبر واتساب",
+        orders_title: "طلباتك",
+        empty_orders: "لا توجد طلبات مسجلة بعد.",
+        aff_badge: "برنامج الشركاء",
+        aff_title: "شارك واربح عمولة 15%",
+        aff_desc: "شارك رابطك الخاص لمتجر ريل بيرفيومز مع أصدقائك ومتابعيك في الإمارات، واربح عمولة نقدية 15% بالدرهم الإماراتي على كل عطر يتم طلبه عبر رابطك.",
+        aff_clicks: "النقرات",
+        aff_referrals: "الإحالات",
+        aff_earnings: "الأرباح",
+        aff_gen_title: "رابط الإحالة الخاص بك",
+        aff_generate: "توليد",
+        copy_link: "نسخ الرابط",
+        share_wa: "مشاركة عبر واتساب",
+        profile_title: "الملف والإعدادات",
+        pref_theme: "المظهر",
+        pref_theme_sub: "الوضع الداكن / الفاتح",
+        pref_lang: "اللغة",
+        switch_btn: "تبديل",
+        wishlist_title: "العطور المفضلة",
+        empty_wishlist: "اضغط على أيقونة القلب لحفظ عطرك المفضل هنا.",
+        store_info_title: "موقع المتجر والتواصل",
+        store_address: "بالقرب من بوابة سوق الذهب 2، ديرة، دبي، الإمارات",
+        owner_access_title: "دخول المالك",
+        owner_pin_hint: "إدارة الطلبات والواتساب والمنتجات (الرمز التجريبي: 1234)",
+        owner_open_btn: "فتح اللوحة",
+        owner_pin_title: "التحقق من المالك",
+        owner_pin_desc: "أدخل رمز المالك للدخول (الرمز التجريبي: 1234)",
+        unlock_btn: "دخول اللوحة",
+        admin_title: "لوحة تحكم المالك",
+        admin_wa_label: "رقم واتساب المتجر (مع رمز الدولة)",
+        save_btn: "حفظ",
+        admin_add_title: "إضافة عطر جديد مباشرة",
+        admin_add_btn: "+ إضافة العطر للمتجر",
+        admin_orders_title: "الطلبات الواردة",
+        nav_home: "الرئيسية",
+        nav_cart: "السلة",
+        nav_orders: "الطلبات",
+        nav_affiliate: "العمولة",
+        nav_profile: "حسابي",
+        fragrances_unit: "عطر"
+      }
+    };
+
+    // ---------- 3. STATE MANAGEMENT (localStorage) ----------
+    let state = {
+      lang: localStorage.getItem('rp_lang') || 'en',
+      theme: localStorage.getItem('rp_theme') || 'dark',
+      activeTab: 'home',
+      activeCat: 'All',
+      products: JSON.parse(localStorage.getItem('rp_products')) || DEFAULT_PRODUCTS,
+      selectedSizes: {}, // { productId: '60' | '110' }
+      cart: JSON.parse(localStorage.getItem('rp_cart')) || [],
+      wishlist: JSON.parse(localStorage.getItem('rp_wishlist')) || [],
+      orders: JSON.parse(localStorage.getItem('rp_orders')) || [],
+      whatsapp: localStorage.getItem('rp_whatsapp') || '971526699891'
+    };
+
+    function saveState() {
+      localStorage.setItem('rp_lang', state.lang);
+      localStorage.setItem('rp_theme', state.theme);
+      localStorage.setItem('rp_products', JSON.stringify(state.products));
+      localStorage.setItem('rp_cart', JSON.stringify(state.cart));
+      localStorage.setItem('rp_wishlist', JSON.stringify(state.wishlist));
+      localStorage.setItem('rp_orders', JSON.stringify(state.orders));
+      localStorage.setItem('rp_whatsapp', state.whatsapp);
+    }
+
+    // ---------- 4. TOAST HELPER ----------
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // ---------- 5. THEME & LANGUAGE ----------
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function applyLanguage() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('headerLangBtn').textContent = state.lang === 'en' ? 'عربي' : 'EN';
+      document.getElementById('profileLangBtn').textContent = state.lang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      renderCategories();
+      renderProducts();
+      renderCart();
+      renderOrders();
+      renderWishlist();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      saveState();
+      applyLanguage();
+    }
+
+    // ---------- 6. NAVIGATION ----------
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.classList.add('text-gold');
+          btn.classList.remove('text-gray-500', 'dark:text-gray-400');
+        } else {
+          btn.classList.remove('text-gold');
+          btn.classList.add('text-gray-500', 'dark:text-gray-400');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'cart') renderCart();
+      if (tabId === 'orders') renderOrders();
+      if (tabId === 'profile') renderWishlist();
+    }
+
+    function openWishlistFromHeader() {
+      switchTab('profile');
+      setTimeout(() => {
+        document.getElementById('wishlistSection').scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+
+    // ---------- 7. LUXURY SVG BOTTLE GENERATOR ----------
+    function createBottleSVG(prod) {
+      const [c1, c2] = prod.tint || ["#D4AF37", "#1E1E25"];
+      const gradId = `bottleGrad_${prod.id}`;
+      return `
+        <svg class="w-20 h-24 mx-auto drop-shadow-md" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="16" y1="26" x2="64" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <!-- Gold Cap -->
+          <rect x="30" y="6" width="20" height="12" rx="3" fill="#D4AF37"/>
+          <rect x="32" y="8" width="5" height="8" rx="1" fill="#F3E5AB" fill-opacity="0.5"/>
+          <!-- Collar -->
+          <rect x="34" y="18" width="12" height="6" fill="#C5A028"/>
+          <!-- Glass Shoulders & Body -->
+          <rect x="16" y="24" width="48" height="66" rx="10" fill="url(#${gradId})" stroke="#D4AF37" stroke-width="1.5"/>
+          <!-- Glass Highlight -->
+          <rect x="21" y="29" width="5" height="54" rx="2.5" fill="#FFFFFF" fill-opacity="0.18"/>
+          <!-- Luxury Label -->
+          <rect x="24" y="42" width="32" height="28" rx="3" fill="#0E0E11" fill-opacity="0.88" stroke="#D4AF37" stroke-width="0.9"/>
+          <text x="40" y="54" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-weight="bold" font-family="serif">REAL</text>
+          <text x="40" y="63" text-anchor="middle" fill="#F3E5AB" font-size="4.8" letter-spacing="1" font-family="sans-serif">PERFUMES</text>
+        </svg>
+      `;
+    }
+
+    // ---------- 8. CATEGORY FILTER BAR ----------
+    const CATEGORIES = [
+      { id: 'All', key: 'cat_All', icon: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' },
+      { id: 'Men', key: 'cat_Men', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+      { id: 'Women', key: 'cat_Women', icon: '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>' },
+      { id: 'Oud & Unisex', key: 'cat_Oud', icon: '<path d="M12 2C9 7 6 10.5 6 14a6 6 0 0012 0c0-3.5-3-7-6-12z"/>' },
+      { id: 'Niche', key: 'cat_Niche', icon: '<polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2"/>' }
+    ];
+
+    function renderCategories() {
+      const dict = I18N[state.lang];
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(c => {
+        const active = state.activeCat === c.id;
+        return `
+          <button onclick="selectCategory('${c.id}')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 border ${
+            active
+              ? 'gold-btn text-charcoal border-gold shadow-sm'
+              : 'bg-white dark:bg-charcoal-card text-gray-600 dark:text-gray-300 border-gray-200 dark:border-charcoal-border hover:border-gold/60'
+          }">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${c.icon}</svg>
+            <span>${dict[c.key]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.activeCat = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    // ---------- 9. PRODUCT GRID ----------
+    function renderProducts() {
+      const dict = I18N[state.lang];
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.activeCat === 'All' || p.cat === state.activeCat;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('productCountLabel').textContent = `${filtered.length} ${dict.fragrances_unit}`;
+      const grid = document.getElementById('productGrid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-gray-500">No perfumes found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const size = state.selectedSizes[p.id] || '60';
+        const isLiked = state.wishlist.includes(p.id);
+        return `
+          <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-3 flex flex-col justify-between shadow-sm hover:border-gold/60 transition-all">
+            <!-- Top Row: Category & Heart -->
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-charcoal-elevated text-gray-600 dark:text-gray-300">${p.cat}</span>
+              <button onclick="toggleWishlist(${p.id})" aria-label="Wishlist" class="p-1 rounded-full hover:bg-gold/10 transition-colors">
+                <svg class="w-4 h-4 ${isLiked ? 'text-gold fill-gold' : 'text-gray-400'}" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Luxury Bottle SVG -->
+            <div class="py-2">${createBottleSVG(p)}</div>
+
+            <!-- Title -->
+            <h3 class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 min-h-[2.4rem] text-center mt-1">${p.name}</h3>
+
+            <!-- Size Selector Pills -->
+            <div class="grid grid-cols-2 gap-1.5 my-2.5">
+              <button onclick="selectSize(${p.id}, '60')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold border transition-colors ${
+                size === '60'
+                  ? 'bg-gold/15 border-gold text-gold'
+                  : 'bg-gray-50 dark:bg-charcoal-elevated border-gray-200 dark:border-charcoal-border text-gray-500 dark:text-gray-400'
+              }">60 ML<br>${p.p60} AED</button>
+              <button onclick="selectSize(${p.id}, '110')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold border transition-colors ${
+                size === '110'
+                  ? 'bg-gold/15 border-gold text-gold'
+                  : 'bg-gray-50 dark:bg-charcoal-elevated border-gray-200 dark:border-charcoal-border text-gray-500 dark:text-gray-400'
+              }">110 ML<br>${p.p110} AED</button>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <button onclick="addToCart(${p.id})" class="w-full py-2 rounded-xl gold-btn text-charcoal font-bold text-xs shadow-sm transition-transform">
+              ${dict.add_to_cart}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectSize(prodId, size) {
+      state.selectedSizes[prodId] = size;
+      renderProducts();
+    }
+
+    // ---------- 10. WISHLIST ----------
+    function toggleWishlist(prodId) {
+      const idx = state.wishlist.indexOf(prodId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+      } else {
+        state.wishlist.push(prodId);
+        showToast(state.lang === 'ar' ? 'تمت الإضافة للمفضلة' : 'Saved to Wishlist');
+      }
+      saveState();
+      updateBadges();
+      renderProducts();
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      const dict = I18N[state.lang];
+      const container = document.getElementById('wishlistContainer');
+      document.getElementById('profileWishlistCount').textContent = state.wishlist.length;
+
+      if (!state.wishlist.length) {
+        container.innerHTML = `<p class="text-xs text-gray-500 dark:text-gray-400">${dict.empty_wishlist}</p>`;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = state.products.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border">
+            <div class="text-xs font-semibold truncate">${p.name}</div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="addToCart(${p.id})" class="px-2.5 py-1 rounded-lg gold-btn text-charcoal text-[10px] font-bold">${dict.add_to_cart}</button>
+              <button onclick="toggleWishlist(${p.id})" class="text-red-500 text-xs px-1.5">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- 11. CART & WHATSAPP CHECKOUT ----------
+    function addToCart(prodId) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const size = state.selectedSizes[prodId] || '60';
+      const price = size === '60' ? prod.p60 : prod.p110;
+      const existing = state.cart.find(item => item.id === prodId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, size, price, qty: 1 });
+      }
+      saveState();
+      updateBadges();
+      showToast(state.lang === 'ar' ? `تمت إضافة ${prod.name} (${size} مل)` : `Added ${prod.name} (${size} ML)`);
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function renderCart() {
+      const dict = I18N[state.lang];
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutCard = document.getElementById('checkoutCard');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      if (!state.cart.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-8 text-center space-y-3">
+            <p class="text-sm text-gray-500 dark:text-gray-400">${dict.empty_cart}</p>
+            <button onclick="switchTab('home')" class="px-5 py-2 rounded-xl gold-btn text-charcoal font-bold text-xs">${dict.nav_home}</button>
+          </div>
+        `;
+        checkoutCard.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      checkoutCard.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      let total = 0;
+      container.innerHTML = state.cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate">${item.name}</div>
+              <div class="text-xs text-gold font-semibold">${item.size} ML • ${item.price} AED</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-gray-100 dark:bg-charcoal-elevated font-bold text-sm">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-gray-100 dark:bg-charcoal-elevated font-bold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalDisplay').textContent = `${total} AED`;
+    }
+
+    function checkoutWhatsApp() {
+      if (!state.cart.length) return;
+      const name = document.getElementById('custName').value.trim();
+      const area = document.getElementById('custArea').value;
+      const phone = document.getElementById('custPhone').value.trim();
+
+      if (!name || !phone) {
+        showToast(state.lang === 'ar' ? 'يرجى إدخال الاسم ورقم الهاتف' : 'Please enter your name & phone number');
+        return;
+      }
+
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const orderId = 'RP-' + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleDateString(),
+        customer: name,
+        area,
+        phone,
+        items: JSON.parse(JSON.stringify(state.cart)),
+        total,
+        status: 'Pending'
+      };
+
+      // Save order to localStorage so it appears immediately in Orders tab & Owner Dashboard
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      saveState();
+      updateBadges();
+      renderCart();
+      renderOrders();
+
+      // Build WhatsApp message
+      const itemLines = newOrder.items.map(i => `• ${i.name} (${i.size} ML) x${i.qty} = ${i.price * i.qty} AED`).join('\n');
+      const msg = `*New Order — Real Perfumes*\nOrder ID: ${orderId}\n\n${itemLines}\n\n*Total:* ${total} AED\n*Customer:* ${name}\n*Area:* ${area}\n*Phone:* ${phone}`;
+      const waUrl = `https://wa.me/${state.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(msg)}`;
+
+      showToast(state.lang === 'ar' ? 'تم حفظ الطلب وفتح واتساب' : 'Order saved! Opening WhatsApp...');
+      window.open(waUrl, '_blank');
+      switchTab('orders');
+    }
+
+    // ---------- 12. ORDERS TAB ----------
+    function renderOrders() {
+      const dict = I18N[state.lang];
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-8 text-center text-sm text-gray-500">${dict.empty_orders}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map(o => {
+        const badgeColor = o.status === 'Delivered'
+          ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30'
+          : o.status === 'Confirmed'
+            ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
+            : 'bg-gold/15 text-gold border-gold/30';
+
+        return `
+          <div class="rounded-2xl bg-white dark:bg-charcoal-card border border-gray-200 dark:border-charcoal-border p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-mono font-bold text-gold">${o.id}</span>
+                <span class="text-[11px] text-gray-500 ms-2">${o.date}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeColor}">${o.status}</span>
+            </div>
+            <div class="space-y-1 text-xs text-gray-600 dark:text-gray-300">
+              ${o.items.map(i => `<div>• ${i.name} (${i.size} ML) × ${i.qty}</div>`).join('')}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-charcoal-border text-xs">
+              <span class="text-gray-500">${o.area}</span>
+              <span class="font-bold text-gold">${o.total} AED</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- 13. AFFILIATE FUNCTIONS ----------
+    function generateAffiliateLink() {
+      const raw = (document.getElementById('affCodeInput').value || 'REAL15').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() || 'REAL15';
+      document.getElementById('affCodeInput').value = raw;
+      document.getElementById('affLinkOutput').textContent = `https://realperfumes.ae/?ref=${raw}`;
+      showToast(state.lang === 'ar' ? 'تم تحديث رابط الإحالة' : 'Referral link updated!');
+    }
+
+    function copyAffiliateLink() {
+      const link = document.getElementById('affLinkOutput').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = link;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(state.lang === 'ar' ? 'تم نسخ الرابط!' : 'Link copied to clipboard!');
+    }
+
+    function shareAffiliateWhatsApp() {
+      const link = document.getElementById('affLinkOutput').textContent.trim();
+      const text = `Check out Real Perfumes Dubai — luxury inspired fragrances starting at AED 59 (60 ML) with 100% Money Back Guarantee! Order here: ${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // ---------- 14. OWNER ADMIN DASHBOARD ----------
+    function openOwnerPinModal() {
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('ownerPinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function verifyOwnerPin() {
+      const pin = document.getElementById('ownerPinInput').value.trim();
+      if (pin === '1234') {
+        closeModal('ownerPinModal');
+        document.getElementById('adminWaInput').value = state.whatsapp;
+        renderAdminOrders();
+        document.getElementById('ownerAdminModal').classList.remove('hidden');
+      } else {
+        showToast(state.lang === 'ar' ? 'رمز غير صحيح (استخدم 1234)' : 'Invalid PIN (Demo PIN: 1234)');
+      }
+    }
+
+    function saveOwnerWhatsApp() {
+      const val = document.getElementById('adminWaInput').value.replace(/[^0-9]/g, '');
+      if (val.length < 7) {
+        showToast('Enter a valid WhatsApp number');
+        return;
+      }
+      state.whatsapp = val;
+      saveState();
+      document.getElementById('storePhoneDisplay').textContent = '+' + val;
+      showToast('WhatsApp number updated!');
+    }
+
+    function addNewPerfume() {
+      const name = document.getElementById('newProdName').value.trim();
+      const cat = document.getElementById('newProdCat').value;
+      const p60 = parseInt(document.getElementById('newProdPrice60').value, 10) || 59;
+      const p110 = parseInt(document.getElementById('newProdPrice110').value, 10) || 99;
+      if (!name) {
+        showToast('Please enter a perfume name');
+        return;
+      }
+      const newId = Date.now();
+      state.products.unshift({ id: newId, name, cat, p60, p110, tint: ["#D4AF37", "#1E1E25"] });
+      saveState();
+      document.getElementById('newProdName').value = '';
+      renderProducts();
+      showToast('New perfume added live!');
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('adminOrdersContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `<p class="text-xs text-gray-500">No incoming orders yet.</p>`;
+        return;
+      }
+      container.innerHTML = state.orders.map((o, idx) => `
+        <div class="p-3 rounded-xl bg-gray-50 dark:bg-charcoal-elevated border border-gray-200 dark:border-charcoal-border space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-gold">${o.id} — ${o.customer}</span>
+            <span class="font-bold">${o.total} AED</span>
+          </div>
+          <div class="text-[11px] text-gray-500">${o.area} • ${o.phone}</div>
+          <div class="flex items-center gap-1.5">
+            ${['Pending', 'Confirmed', 'Delivered'].map(st => `
+              <button onclick="updateOrderStatus(${idx}, '${st}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${
+                o.status === st ? 'gold-btn text-charcoal border-gold' : 'border-gray-300 dark:border-charcoal-border text-gray-500'
+              }">${st}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(orderIdx, newStatus) {
+      state.orders[orderIdx].status = newStatus;
+      saveState();
+      renderAdminOrders();
+      renderOrders();
+      showToast(`Order marked ${newStatus}`);
+    }
+
+    // ---------- 15. BADGES & INIT ----------
+    function updateBadges() {
+      const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+      const navBadge = document.getElementById('navCartBadge');
+      if (cartCount > 0) {
+        navBadge.textContent = cartCount;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      const wishBadge = document.getElementById('headerWishlistBadge');
+      if (state.wishlist.length > 0) {
+        wishBadge.textContent = state.wishlist.length;
+        wishBadge.classList.remove('hidden');
+      } else {
+        wishBadge.classList.add('hidden');
+      }
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      document.getElementById('storePhoneDisplay').textContent = '+' + state.whatsapp;
+      updateBadges();
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
